@@ -53,12 +53,24 @@ pyinstaller 随机抽人.spec
 ## 项目结构
 
 ```
-main.py            # 全部界面与逻辑（单文件实现）
-requirements.txt   # 依赖
-随机抽人.spec       # PyInstaller 打包配置
+main.py                  # 入口：创建 QApplication 并打开主窗口
+app/
+  config.py              # 路径（exe 目录 / 用户数据目录）、全局常量、旧数据迁移
+  models.py              # 成员与名单的数据结构、权重与 key 的归一化
+  storage.py             # data.json 默认值、容错加载、原子保存
+  keywords.py            # 表头关键词、姓名列/分组列打分
+  importer.py            # xlsx/csv 读取、版式识别（竖排/横排）、转成员列表
+  drawing.py             # 抽取池构建与加权抽样（纯逻辑，可单测）
+  ui/
+    main_window.py       # 主窗口：名单管理、导入导出、抽取与记录
+    import_dialog.py     # 导入表格对话框（列映射 + 实时预览）
+    keyword_dialog.py    # 分组关键词设置对话框
+    flow_layout.py       # 关键词胶囊用的流式布局
+requirements.txt
+随机抽人.spec             # PyInstaller 打包配置（入口仍是 main.py）
 ```
 
-`main.py` 主要分四块：数据读写与迁移、Excel/CSV 表格解析与列识别、导入与关键词设置对话框、主窗口与抽取逻辑。
+分层原则：`config/models/storage/keywords/importer/drawing` 不依赖界面，界面层只做展示与转发，抽取算法可脱离 PySide6 单独测试。
 
 ## 说明
 
