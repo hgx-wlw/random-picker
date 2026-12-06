@@ -63,3 +63,7 @@ requirements.txt   # 依赖
 
 - 目前在 Windows x64 上打包验证；代码本身跨平台，macOS / Linux 需在对应系统上重新打包
 - 仓库不包含打包产物和本地虚拟环境，请按上文自行构建
+
+## 许可证
+
+[MIT](LICENSE) © 2026 hgx-wlw
