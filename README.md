@@ -45,7 +45,8 @@ pyinstaller 随机抽人.spec
 | 系统 | 路径 |
 | --- | --- |
 | Windows | `%APPDATA%\随机抽人\data.json` |
-| macOS / Linux | 用户目录下的 `随机抽人/data.json` |
+| macOS | `~/Library/Application Support/随机抽人/data.json` |
+| Linux | `$XDG_DATA_HOME/随机抽人/data.json`（默认 `~/.local/share`） |
 
 程序不会在 exe 同级目录写入文件；旧版本遗留的 `data.json` 会在首次启动时自动迁移。
 

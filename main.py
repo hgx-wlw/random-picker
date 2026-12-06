@@ -40,16 +40,24 @@ def app_dir():
 
 
 def data_dir():
-    """数据目录：打包后存 %APPDATA%\\随机抽人，源码运行时放源码目录。"""
-    if getattr(sys, "frozen", False):
-        base = os.environ.get("APPDATA") or os.path.expanduser("~")
-        path = os.path.join(base, APP_TITLE)
-        try:
-            os.makedirs(path, exist_ok=True)
-            return path
-        except OSError:
-            return app_dir()
-    return app_dir()
+    """数据目录：按系统放到各自的用户数据目录下。"""
+    if not getattr(sys, "frozen", False):
+        return app_dir()
+
+    home = os.path.expanduser("~")
+    if sys.platform.startswith("win"):
+        base = os.environ.get("APPDATA") or os.path.join(home, "AppData", "Roaming")
+    elif sys.platform == "darwin":
+        base = os.path.join(home, "Library", "Application Support")
+    else:
+        base = os.environ.get("XDG_DATA_HOME") or os.path.join(home, ".local", "share")
+
+    path = os.path.join(base, APP_TITLE)
+    try:
+        os.makedirs(path, exist_ok=True)
+        return path
+    except OSError:
+        return app_dir()
 
 
 DATA_FILE = os.path.join(data_dir(), "data.json")
